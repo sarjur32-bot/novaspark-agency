@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaSpark — Digital Marketing Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --white: #ffffff;
+    --off: #f7f6f3;
+    --ink: #0e0e0e;
+    --muted: #6b6b6b;
+    --accent: #ff4d00;
+    --accent2: #ffb800;
+    --light-line: #e8e6e1;
+    --card-bg: #f2f1ee;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 60px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--light-line);
+    transition: padding .3s;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.35rem; letter-spacing: -.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: .9rem; font-weight: 500; letter-spacing: .02em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink); color: var(--white);
+    padding: 10px 24px; border-radius: 100px;
+    font-size: .875rem; font-weight: 500;
+    text-decoration: none; transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; place-items: center;
+    padding: 140px 60px 80px;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(100px,18vw,240px);
+    font-weight: 800; letter-spacing: -.04em;
+    color: #f0eeea; white-space: nowrap;
+    pointer-events: none; user-select: none;
+    z-index: 0;
+  }
+  .hero-inner {
+    position: relative; z-index: 1;
+    max-width: 1100px; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff3ee; border: 1px solid #ffd5c5;
+    padding: 6px 14px; border-radius: 100px;
+    font-size: .8rem; font-weight: 500; color: var(--accent);
+    margin-bottom: 24px;
+  }
+  .hero-badge::before { content: '●'; font-size: .55rem; animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+  .hero-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 800; line-height: 1.07;
+    letter-spacing: -.03em; color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .hero-heading em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--muted);
+    line-height: 1.7; max-width: 420px;
+    font-weight: 300; margin-bottom: 36px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: var(--white);
+    padding: 14px 30px; border-radius: 100px;
+    font-size: .95rem; font-weight: 500;
+    text-decoration: none; transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 8px 24px rgba(255,77,0,.25);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(255,77,0,.35); }
+  .btn-ghost {
+    border: 1.5px solid var(--light-line); color: var(--ink);
+    padding: 14px 30px; border-radius: 100px;
+    font-size: .95rem; font-weight: 500;
+    text-decoration: none; transition: border-color .2s, background .2s;
+  }
+  .btn-ghost:hover { border-color: var(--ink); background: #f7f6f3; }
+  .hero-stats {
+    display: flex; flex-direction: column; gap: 20px;
+    padding-left: 40px; border-left: 1px solid var(--light-line);
+  }
+  .stat-card {
+    background: var(--off); border-radius: 16px;
+    padding: 24px 28px;
+    border: 1px solid var(--light-line);
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp .6s forwards;
+  }
+  .stat-card:nth-child(1) { animation-delay: .3s; }
+  .stat-card:nth-child(2) { animation-delay: .5s; }
+  .stat-card:nth-child(3) { animation-delay: .7s; }
+  @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.4rem; font-weight: 800; color: var(--ink);
+    letter-spacing: -.03em;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: .85rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
+  .hero-scroll {
+    position: absolute; bottom: 36px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--muted); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px; height: 40px; background: linear-gradient(var(--muted), transparent);
+    animation: scrollDown 1.8s infinite;
+  }
+  @keyframes scrollDown { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 51%{transform:scaleY(1);transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
+
+  /* ── SECTION BASICS ── */
+  section { padding: 100px 60px; }
+  .section-label {
+    display: inline-block;
+    font-size: .75rem; font-weight: 600; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800; letter-spacing: -.025em;
+    color: var(--ink); line-height: 1.15;
+    max-width: 600px;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+  .max-container { max-width: 1200px; margin: 0 auto; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--off); }
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 60px; flex-wrap: wrap; gap: 20px;
+  }
+  .services-desc { max-width: 360px; color: var(--muted); line-height: 1.7; font-size: .95rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .service-card {
+    background: var(--white);
+    padding: 40px 36px;
+    cursor: default;
+    transition: background .25s, transform .25s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s;
+  }
+  .service-card:hover { background: var(--ink); transform: translateY(-4px); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-card:hover .service-icon { background: rgba(255,255,255,.1); color: var(--accent); }
+  .service-card:hover .service-title,
+  .service-card:hover .service-desc { color: var(--white); }
+  .service-card:hover .service-num { color: rgba(255,255,255,.15); }
+  .service-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.5rem; font-weight: 800; color: #eae9e5;
+    position: absolute; top: 20px; right: 24px;
+    transition: color .25s;
+  }
+  .service-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: #fff3ee; color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 28px;
+    transition: background .25s, color .25s;
+  }
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;
+    transition: color .25s;
+  }
+  .service-desc { font-size: .875rem; color: var(--muted); line-height: 1.65; transition: color .25s; }
+
+  /* ── PORTFOLIO ── */
+  #portfolio { background: var(--white); }
+  .portfolio-header { margin-bottom: 50px; }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+  .work-card {
+    border-radius: 20px; overflow: hidden;
+    aspect-ratio: 4/3;
+    position: relative; cursor: pointer;
+    background: var(--card-bg);
+  }
+  .work-card:nth-child(1) { grid-column: span 7; }
+  .work-card:nth-child(2) { grid-column: span 5; }
+  .work-card:nth-child(3) { grid-column: span 4; }
+  .work-card:nth-child(4) { grid-column: span 8; }
+  .work-bg {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; transition: transform .4s;
+  }
+  .work-card:hover .work-bg { transform: scale(1.04); }
+  .work-card:nth-child(1) .work-bg { background: linear-gradient(135deg,#ffe8df,#ffd0bb); }
+  .work-card:nth-child(2) .work-bg { background: linear-gradient(135deg,#e8f0fe,#c7d8fd); }
+  .work-card:nth-child(3) .work-bg { background: linear-gradient(135deg,#e8fde8,#c7f5c7); }
+  .work-card:nth-child(4) .work-bg { background: linear-gradient(135deg,#fef3e8,#fde0b0); }
+  .work-overlay {
+    position: absolute; inset: 0;
+    background: rgba(14,14,14,.85);
+    display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 28px;
+    opacity: 0; transition: opacity .3s;
+  }
+  .work-card:hover .work-overlay { opacity: 1; }
+  .work-tag {
+    font-size: .7rem; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .work-title { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--white); }
+  .work-arrow { color: var(--accent); font-size: 1.5rem; margin-top: 12px; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--ink); }
+  #testimonials .section-label { color: var(--accent2); }
+  #testimonials .section-title { color: var(--white); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 56px; }
+  .testi-card {
+    background: #1a1a1a;
+    padding: 36px 32px;
+    position: relative;
+    transition: background .25s;
+  }
+  .testi-card:hover { background: #222; }
+  .testi-quote {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem; color: var(--accent); line-height: 1;
+    margin-bottom: 16px;
+  }
+  .testi-text {
+    font-size: .95rem; color: #b0b0b0; line-height: 1.75;
+    font-weight: 300; margin-bottom: 28px;
+  }
+  .testi-author { display: flex; align-items: center; gap: 14px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-family: 'Syne', sans-serif; font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .testi-name { font-size: .9rem; font-weight: 600; color: var(--white); }
+  .testi-role { font-size: .78rem; color: #666; margin-top: 2px; }
+  .testi-stars { color: var(--accent2); font-size: .85rem; margin-bottom: 20px; }
+
+  /* ── TEAM ── */
+  #team { background: var(--off); }
+  .team-header { margin-bottom: 56px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; }
+  .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .team-card {
+    background: var(--white); border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--light-line);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .team-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.08); }
+  .team-avatar-wrap {
+    height: 200px; display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem; position: relative;
+  }
+  .team-card:nth-child(1) .team-avatar-wrap { background: linear-gradient(145deg,#ffe8df,#ffc4a8); }
+  .team-card:nth-child(2) .team-avatar-wrap { background: linear-gradient(145deg,#e8effe,#c7d8fd); }
+  .team-card:nth-child(3) .team-avatar-wrap { background: linear-gradient(145deg,#e8fde8,#b8f5b8); }
+  .team-card:nth-child(4) .team-avatar-wrap { background: linear-gradient(145deg,#fef9e8,#fde4a0); }
+  .team-info { padding: 20px 22px 24px; }
+  .team-name { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; }
+  .team-role { font-size: .82rem; color: var(--accent); font-weight: 500; margin-top: 4px; }
+  .team-social { display: flex; gap: 10px; margin-top: 14px; }
+  .social-btn {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--off); display: flex; align-items: center; justify-content: center;
+    font-size: .8rem; color: var(--muted); text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+  .social-btn:hover { background: var(--accent); color: var(--white); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start; margin-top: 56px; }
+  .contact-info { }
+  .contact-tagline { font-size: 1.1rem; color: var(--muted); line-height: 1.7; margin-bottom: 40px; font-weight: 300; }
+  .contact-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 24px; }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: #fff3ee; color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-detail-label { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+  .contact-detail-val { font-size: .95rem; color: var(--ink); font-weight: 500; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 14px 16px; border-radius: 12px;
+    border: 1.5px solid var(--light-line);
+    background: var(--off); font-family: 'DM Sans', sans-serif;
+    font-size: .9rem; color: var(--ink);
+    transition: border-color .2s, background .2s;
+    outline: none; resize: none;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--accent); background: var(--white);
+  }
+  .form-group textarea { height: 110px; }
+  .form-submit {
+    background: var(--accent); color: var(--white);
+    border: none; border-radius: 100px;
+    padding: 16px 36px; font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 500; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 8px 24px rgba(255,77,0,.25);
+    align-self: flex-start;
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(255,77,0,.35); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: var(--white);
+    padding: 60px 60px 36px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px; margin-bottom: 56px;
+  }
+  .footer-brand .nav-logo { color: var(--white); font-size: 1.4rem; display: block; margin-bottom: 16px; }
+  .footer-tagline { font-size: .875rem; color: #666; line-height: 1.65; max-width: 240px; }
+  .footer-heading { font-family: 'Syne', sans-serif; font-weight: 700; font-size: .9rem; margin-bottom: 20px; letter-spacing: .04em; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { text-decoration: none; color: #666; font-size: .875rem; transition: color .2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid #1e1e1e; padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-copy { font-size: .8rem; color: #444; }
+  .footer-socials { display: flex; gap: 12px; }
+  .footer-social-btn {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: #1a1a1a; display: flex; align-items: center; justify-content: center;
+    color: #666; text-decoration: none; font-size: .85rem;
+    transition: background .2s, color .2s;
+  }
+  .footer-social-btn:hover { background: var(--accent); color: var(--white); }
+
+  /* ── ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    #hero { padding: 120px 24px 70px; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-stats { padding-left: 0; border-left: none; flex-direction: row; flex-wrap: wrap; }
+    .stat-card { flex: 1; min-width: 140px; }
+    .services-grid { grid-template-columns: 1fr; gap: 2px; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .work-card:nth-child(1),.work-card:nth-child(2),.work-card:nth-child(3),.work-card:nth-child(4) { grid-column: span 1; }
+    .testi-grid { grid-template-columns: 1fr; gap: 2px; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    footer { padding: 50px 24px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Nova<span>Spark</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Started →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">DIGITAL</div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">Digital Marketing Experts</div>
+      <h1 class="hero-heading">
+        We turn brands into<br><em>digital legends.</em>
+      </h1>
+      <p class="hero-sub">
+        Strategy, creativity, and data-driven execution — all under one roof. We help ambitious businesses grow faster online.
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Start a Project</a>
+        <a href="#portfolio" class="btn-ghost">View Our Work</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">250<span>+</span></div>
+        <div class="stat-label">Clients Worldwide</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">₹18<span>Cr+</span></div>
+        <div class="stat-label">Ad Revenue Generated</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">98<span>%</span></div>
+        <div class="stat-label">Client Retention Rate</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="max-container">
+    <div class="services-header reveal">
+      <div>
+        <span class="section-label">What We Do</span>
+        <h2 class="section-title">Services that <em>drive results</em></h2>
+      </div>
+      <p class="services-desc">Every service we offer is built around one goal — measurable growth for your business.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <span class="service-num">01</span>
+        <div class="service-icon">🎯</div>
+        <div class="service-title">SEO & Content Strategy</div>
+        <div class="service-desc">Rank higher, get found faster. Our SEO experts craft content strategies that bring organic traffic that converts.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-num">02</span>
+        <div class="service-icon">📣</div>
+        <div class="service-title">Paid Advertising (PPC)</div>
+        <div class="service-desc">Google Ads, Meta Ads, YouTube — we manage high-ROI campaigns that turn every rupee into measurable revenue.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-num">03</span>
+        <div class="service-icon">📱</div>
+        <div class="service-title">Social Media Marketing</div>
+        <div class="service-desc">Build a loyal community. We create thumb-stopping content and manage your social presence end-to-end.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-num">04</span>
+        <div class="service-icon">✉️</div>
+        <div class="service-title">Email Marketing</div>
+        <div class="service-desc">Automated, personalized email journeys that nurture leads, reduce churn, and boost lifetime value.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-num">05</span>
+        <div class="service-icon">🖥️</div>
+        <div class="service-title">Web Design & CRO</div>
+        <div class="service-desc">High-converting landing pages and websites designed to turn visitors into customers, not just viewers.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-num">06</span>
+        <div class="service-icon">📊</div>
+        <div class="service-title">Analytics & Reporting</div>
+        <div class="service-desc">Real-time dashboards and monthly reports so you always know exactly what's working and why.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="max-container">
+    <div class="portfolio-header reveal">
+      <span class="section-label">Our Work</span>
+      <h2 class="section-title">Projects we're <em>proud of</em></h2>
+    </div>
+    <div class="portfolio-grid reveal">
+      <div class="work-card">
+        <div class="work-bg">🛒</div>
+        <div class="work-overlay">
+          <div class="work-tag">E-Commerce · SEO + PPC</div>
+          <div class="work-title">FreshCart — 3x Revenue in 6 Months</div>
+          <div class="work-arrow">↗</div>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-bg">🏥</div>
+        <div class="work-overlay">
+          <div class="work-tag">Healthcare · Social Media</div>
+          <div class="work-title">MediPlus — 80K New Followers</div>
+          <div class="work-arrow">↗</div>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-bg">🎓</div>
+        <div class="work-overlay">
+          <div class="work-tag">EdTech · Email + CRO</div>
+          <div class="work-title">EduZen — 45% Higher Enrollments</div>
+          <div class="work-arrow">↗</div>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-bg">🏘️</div>
+        <div class="work-overlay">
+          <div class="work-tag">Real Estate · Lead Gen</div>
+          <div class="work-title">NestFinder — 200+ Leads/Month</div>
+          <div class="work-arrow">↗</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="max-container">
+    <div class="reveal">
+      <span class="section-label">Client Love</span>
+      <h2 class="section-title" style="color:#fff;">What our clients <em style="color:var(--accent2)">say</em></h2>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">NovaSpark completely transformed our online presence. Our organic traffic tripled in just 4 months. The team genuinely cares about results.</div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#ff4d00;color:#fff;">AK</div>
+          <div>
+            <div class="testi-name">Arjun Kapoor</div>
+            <div class="testi-role">Founder, FreshCart</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">Their PPC campaigns gave us a 4.2x ROAS from day one. The reporting is crystal clear and the team is always two steps ahead.</div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#4c8ef7;color:#fff;">PS</div>
+          <div>
+            <div class="testi-name">Priya Sharma</div>
+            <div class="testi-role">Marketing Head, MediPlus</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">Working with NovaSpark feels like having a full in-house team. Their social media strategy helped us hit 80K followers in 3 months.</div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#2cb55e;color:#fff;">RM</div>
+          <div>
+            <div class="testi-name">Rahul Mehta</div>
+            <div class="testi-role">CEO, EduZen</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="max-container">
+    <div class="team-header reveal">
+      <div>
+        <span class="section-label">The Team</span>
+        <h2 class="section-title">Minds behind the <em>magic</em></h2>
+      </div>
+      <p style="max-width:300px;color:var(--muted);font-size:.9rem;line-height:1.65;">A passionate crew of strategists, creatives, and data geeks working as one.</p>
+    </div>
+    <div class="team-grid reveal">
+      <div class="team-card">
+        <div class="team-avatar-wrap">👩‍💼</div>
+        <div class="team-info">
+          <div class="team-name">Sneha Verma</div>
+          <div class="team-role">CEO & Strategy Lead</div>
+          <div class="team-social">
+            <a href="#" class="social-btn">in</a>
+            <a href="#" class="social-btn">𝕏</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar-wrap">👨‍💻</div>
+        <div class="team-info">
+          <div class="team-name">Karan Joshi</div>
+          <div class="team-role">Head of Paid Media</div>
+          <div class="team-social">
+            <a href="#" class="social-btn">in</a>
+            <a href="#" class="social-btn">𝕏</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar-wrap">👩‍🎨</div>
+        <div class="team-info">
+          <div class="team-name">Anika Rao</div>
+          <div class="team-role">Creative Director</div>
+          <div class="team-social">
+            <a href="#" class="social-btn">in</a>
+            <a href="#" class="social-btn">ig</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar-wrap">👨‍📊</div>
+        <div class="team-info">
+          <div class="team-name">Dev Malhotra</div>
+          <div class="team-role">SEO & Analytics Lead</div>
+          <div class="team-social">
+            <a href="#" class="social-btn">in</a>
+            <a href="#" class="social-btn">𝕏</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="max-container">
+    <div class="reveal">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Ready to <em>grow together?</em></h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <p class="contact-tagline">Tell us about your business and goals. We'll get back to you within 24 hours with a custom growth plan.</p>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-detail-label">Office</div>
+            <div class="contact-detail-val">123, Digital Park, Bandra West, Mumbai — 400050</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-detail-label">Phone</div>
+            <div class="contact-detail-val">+91 98765 43210</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-val">hello@novaspark.in</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Rahul Sharma">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="rahul@company.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label>Service Needed</label>
+            <select>
+              <option>SEO & Content</option>
+              <option>Paid Advertising</option>
+              <option>Social Media</option>
+              <option>Email Marketing</option>
+              <option>Full Package</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Tell Us About Your Goal</label>
+          <textarea placeholder="We want to increase online sales by 50% in the next 6 months..."></textarea>
+        </div>
+        <button class="form-submit">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#">Nova<span style="color:var(--accent)">Spark</span></a>
+      <p class="footer-tagline">We help brands grow smarter and faster in the digital world. Mumbai-based, globally trusted.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">SEO & Content</a></li>
+        <li><a href="#">Paid Advertising</a></li>
+        <li><a href="#">Social Media</a></li>
+        <li><a href="#">Email Marketing</a></li>
+        <li><a href="#">Analytics</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Work</a></li>
+        <li><a href="#">Team</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact</div>
+      <ul class="footer-links">
+        <li><a href="#">hello@novaspark.in</a></li>
+        <li><a href="#">+91 98765 43210</a></li>
+        <li><a href="#">Mumbai, India</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 NovaSpark. All rights reserved.</span>
+    <div class="footer-socials">
+      <a href="#" class="footer-social-btn">in</a>
+      <a href="#" class="footer-social-btn">𝕏</a>
+      <a href="#" class="footer-social-btn">ig</a>
+      <a href="#" class="footer-social-btn">yt</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav shrink on scroll
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.padding =
+      window.scrollY > 50 ? '14px 60px' : '22px 60px';
+  });
+</script>
+</body>
+</html>
